@@ -1,0 +1,5 @@
+// Offline-brug i browseren. Ret versionsnummeret, når filerne ændres.
+const V="dotsky-v31",FILES=["./", "index.html", "privacy.html", "manifest.webmanifest", "css/style.css", "css/tokens.css", "css/layout.css", "css/components.css", "vendor/astronomy.min.js", "icons/icon-192.png", "icons/icon-512.png", "js/data.js", "js/stars.js", "js/i18n.js", "js/astro.js", "js/state.js", "js/draw.js", "js/views.js", "js/compass.js", "js/sheet.js", "js/ui.js", "js/main.js", "js/platform.js", "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2", "fonts/fraunces-latin-600-normal.woff2", "fonts/fraunces-latin-ext-600-normal.woff2"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES))));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x))))));
+self.addEventListener("fetch",e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));

@@ -1,0 +1,77 @@
+// Engelske tekster, slået op på det danske navn: [navn, type, tekst, fakta, valgfri fun fact]
+const EN={
+"Sirius":["Sirius","Blue-white main-sequence star","The brightest star in the night sky.",[["Mass","about 2 Suns"],["Luminosity","about 25 Suns"],["Constellation","Canis Major"]],"It has a small companion, Sirius B, a white dwarf about the size of Earth."],
+"Canopus":["Canopus","Bright yellow-white giant","The second-brightest star in the sky. It cannot be seen from Denmark, but space probes use it to navigate.",[["Constellation","Carina"]]],
+"Alpha Centauri":["Alpha Centauri","Triple star system","Our nearest neighbouring system. Two Sun-like stars orbit each other, and little Proxima belongs to it too.",[["Constellation","Centaurus"]]],
+"Arcturus":["Arcturus","Orange giant","An old star that has used up the hydrogen in its core and swelled. The Sun will do the same in a few billion years.",[["Radius","about 25 Suns"],["Constellation","Boötes"]]],
+"Vega":["Vega","Blue-white main-sequence star","One of the brightest summer stars over Denmark.",[["Constellation","Lyra"],["Rotation","less than a day"]],"It spins so fast that it is flattened. In about 12,000 years it will be near the north celestial pole."],
+"Capella":["Capella","Pair of yellow giants","It looks like one star but is really two pairs: two large yellow giants and two small red dwarfs.",[["Constellation","Auriga"]]],
+"Rigel":["Rigel","Blue supergiant","Orion's bright foot. It gives off tens of thousands of times more light than the Sun and will end as a supernova.",[["Surface temperature","about 11,000 °C"],["Constellation","Orion"]]],
+"Betelgeuse":["Betelgeuse","Red supergiant","Orion's red supergiant.",[["Radius","about 700 Suns"],["Constellation","Orion"]],"Placed where the Sun is, it would reach past the orbit of Mars. It may explode as a supernova within 100,000 years."],
+"Procyon":["Procyon","Yellow-white star","A close neighbour which, like Sirius, has a white dwarf companion.",[["Constellation","Canis Minor"]]],
+"Altair":["Altair","White main-sequence star","It turns once in about 9 hours. With Vega and Deneb it forms the Summer Triangle.",[["Constellation","Aquila"]]],
+"Aldebaran":["Aldebaran","Orange giant","The red eye of the Bull. It seems to sit in the Hyades cluster but is much closer to us.",[["Constellation","Taurus"]]],
+"Antares":["Antares","Red supergiant","The heart of the Scorpion. The name means roughly 'rival of Mars' because of its red colour.",[["Constellation","Scorpius"]]],
+"Spica":["Spica","Close blue double star","Two hot stars that orbit each other in just four days and pull each other into egg shapes.",[["Constellation","Virgo"]]],
+"Deneb":["Deneb","White supergiant","One of the most distant stars you can clearly see with the naked eye. The distance is uncertain.",[["Constellation","Cygnus"]]],
+"Regulus":["Regulus","Blue-white star","The heart of the Lion. It spins so fast that it is clearly wider at the equator.",[["Constellation","Leo"]]],
+"Polaris":["Polaris","The North Star, yellow supergiant","It sits almost exactly above Earth's north pole, so the whole sky seems to turn around it. Distance measurements vary.",[["Type","Pulsating Cepheid"],["Constellation","Ursa Minor"]]],
+"Proxima Centauri":["Proxima Centauri","Red dwarf with a planet","The closest star after the Sun. The planet Proxima b is in the habitable zone, but the star's flares make life uncertain.",[["Visible to the eye","no"]]],
+"51 Pegasi":["51 Pegasi","Sun-like star with a planet","The first planet around a Sun-like star was found here.",[["Planet's year","about 4 days"]],"The discovery won the Nobel Prize in 2019."],
+"TRAPPIST-1":["TRAPPIST-1","Ultracool red dwarf","Seven rocky Earth-sized planets orbit close to this small star. Several are in the habitable zone.",[["Known planets","7"]]],
+"Oriontågen (M42)":["Orion Nebula (M42)","Star-forming region","A huge cloud of gas and dust where new stars are born. You can see it as a fuzzy patch in Orion's sword.",[["Size","about 24 light-years"]]],
+"Hestehovedtågen":["Horsehead Nebula","Dark dust cloud","Cold, dense dust blocks the glowing gas behind it and forms the shape of a horse's head.",[["Constellation","Orion"]]],
+"Carinatågen":["Carina Nebula","Giant star-forming region","One of the largest nebulae in the Milky Way. It holds Eta Carinae, an unstable giant star that may explode.",[["Constellation","Carina"]]],
+"Ørnetågen (M16)":["Eagle Nebula (M16)","Star-forming region","Home of the Pillars of Creation, towers of gas and dust photographed by Hubble and James Webb.",[["Constellation","Serpens"]]],
+"Lagunetågen (M8)":["Lagoon Nebula (M8)","Emission nebula","A pink glow from hydrogen energised by hot young stars.",[["Constellation","Sagittarius"]]],
+"Trifidtågen (M20)":["Trifid Nebula (M20)","Emission and reflection nebula","Dark dust lanes split the nebula in three. The red part glows by itself, the blue part reflects starlight.",[["Constellation","Sagittarius"]]],
+"Rosettetågen":["Rosette Nebula","Emission nebula","A flower-shaped cloud. Young stars in the middle have blown a hole in the gas.",[["Constellation","Monoceros"]]],
+"Nordamerikatågen":["North America Nebula","Emission nebula","Named because its shape resembles the North American continent.",[["Constellation","Cygnus"]]],
+"Ringtågen (M57)":["Ring Nebula (M57)","Planetary nebula","A dying star has thrown off its outer layers. The name 'planetary' is misleading, as no planet is involved.",[["In the middle","White dwarf"]]],
+"Helixtågen":["Helix Nebula","Planetary nebula","One of the closest planetary nebulae. It is often called the Eye of God.",[["Constellation","Aquarius"]]],
+"Katteøjetågen":["Cat's Eye Nebula","Planetary nebula","Intricate shells of gas, pushed out in several rounds by a dying star.",[["Constellation","Draco"]]],
+"Krabbetågen (M1)":["Crab Nebula (M1)","Supernova remnant","The remains of a stellar explosion seen by Chinese astronomers in 1054. A pulsar in the middle spins about 30 times a second.",[["Constellation","Taurus"]]],
+"Slørtågen":["Veil Nebula","Supernova remnant","Thin glowing threads from a star that exploded many thousands of years ago.",[["Constellation","Cygnus"]]],
+"Taranteltågen":["Tarantula Nebula","Star factory in another galaxy","It lies in the Large Magellanic Cloud and is so bright that it would cast shadows if it were where the Orion Nebula is.",[["Galaxy","Large Magellanic Cloud"]]],
+"Plejaderne":["Pleiades","Open star cluster","The Seven Sisters. Young blue stars born together about 100 million years ago.",[["Constellation","Taurus"]]],
+"Hyaderne":["Hyades","Open star cluster","The closest star cluster. It forms the V shape of the Bull's head.",[["Age","about 650 million years"]]],
+"Dobbelthoben i Perseus":["Double Cluster in Perseus","Two open clusters","Two young clusters side by side, a fine sight in ordinary binoculars.",[["Constellation","Perseus"]]],
+"Omega Centauri":["Omega Centauri","Globular cluster","The largest globular cluster in the Milky Way, with several million stars. It may be the core of a swallowed dwarf galaxy.",[["Constellation","Centaurus"]]],
+"Herkuleshoben (M13)":["Hercules Cluster (M13)","Globular cluster","Several hundred thousand ancient stars. In 1974 a radio message was sent towards it.",[["Age","over 11 billion years"]]],
+"Andromedagalaksen (M31)":["Andromeda Galaxy (M31)","Spiral galaxy","Our big neighbour and the most distant thing most people can see without binoculars. It is approaching us, but it is uncertain whether it will hit the Milky Way.",[["Stars","about 1 trillion"]]],
+"Triangulumgalaksen (M33)":["Triangulum Galaxy (M33)","Spiral galaxy","The third-largest galaxy in our Local Group.",[["Constellation","Triangulum"]]],
+"Store Magellanske Sky":["Large Magellanic Cloud","Dwarf galaxy","A small companion of the Milky Way, seen from the southern hemisphere. Supernova SN 1987A appeared here.",[["Constellation","Dorado and Mensa"]]],
+"Lille Magellanske Sky":["Small Magellanic Cloud","Dwarf galaxy","The Milky Way's other visible neighbour cloud. The relation that makes Cepheids a distance ruler was found here.",[["Constellation","Tucana"]]],
+"Malstrømsgalaksen (M51)":["Whirlpool Galaxy (M51)","Spiral galaxy","A textbook example of spiral arms. A smaller galaxy is tugging at it.",[["Constellation","Canes Venatici"]]],
+"Sombrerogalaksen (M104)":["Sombrero Galaxy (M104)","Galaxy seen almost edge-on","A bright centre and a dark dust lane make it look like a wide-brimmed hat.",[["Constellation","Virgo"]]],
+"Centaurus A":["Centaurus A","Active galaxy","A black hole in the middle shoots out huge jets of particles that shine strongly in radio waves.",[["Constellation","Centaurus"]]],
+"Sagittarius A*":["Sagittarius A*","Supermassive black hole","The black hole at the centre of the Milky Way. The Event Horizon Telescope showed an image of its shadow in 2022.",[["Mass","about 4 million Suns"]]],
+"M87 og det sorte hul M87*":["M87 and the black hole M87*","Giant galaxy with a black hole","A black hole at its centre shoots a jet of matter thousands of light-years out.",[["Mass","about 6.5 billion Suns"]],"The first image of a black hole's shadow came from here in 2019."],
+"Cygnus X-1":["Cygnus X-1","Black hole in a double system","A black hole pulls gas from a blue supergiant. The gas gets so hot that it gives off X-rays.",[["Mass","about 21 Suns"]]],
+"Gaia BH1":["Gaia BH1","Quiet black hole","One of the closest known black holes. It was revealed because a star orbits something invisible.",[["Mass","about 10 Suns"]]],
+"Vela-pulsaren":["Vela Pulsar","Neutron star","A city-sized ball of extremely dense matter spinning about 11 times a second, sweeping beams around like a lighthouse.",[["Diameter","about 20 km"]]],
+"PSR B1257+12":["PSR B1257+12","Pulsar with planets","The first confirmed planets outside the Solar System were found around this dead star in 1992.",[["Known planets","3"]]],
+"Kvasaren 3C 273":["Quasar 3C 273","Quasar","A greedy black hole in a distant galaxy that outshines hundreds of galaxies put together.",[["Identified as quasar","1963"]]],
+"Solen":["The Sun","Star","Our own star. It holds more than 99% of all the mass in the Solar System.",[["Diameter","1.39 million km"],["Surface","about 5,500 °C"],["Age","about 4.6 billion years"]]],
+"Månen":["The Moon","Earth's moon","Our nearest neighbour in space. It always shows the same side to Earth, and its gravity causes the tides.",[["Diameter","3,474 km"],["Orbit","27.3 days"]]],
+"Merkur":["Mercury","Rocky planet","The smallest planet and the closest to the Sun. Days are scorching, nights freezing.",[["Diameter","4,879 km"],["Year","88 days"],["Moons","0"]]],
+"Venus":["Venus","Rocky planet","The hottest planet, because its thick atmosphere traps heat. It spins backwards.",[["Diameter","12,104 km"],["Surface","about 465 °C"],["Year","225 days"]]],
+"Jorden":["Earth","Rocky planet","The only place we know of with life. About 71% of the surface is covered by water.",[["Diameter","12,742 km"],["Year","365.25 days"],["Moons","1"]]],
+"Mars":["Mars","Rocky planet","The red planet has Olympus Mons, the tallest volcano in the Solar System.",[["Diameter","6,779 km"],["Year","687 days"],["Moons","2"]]],
+"Asteroidebæltet":["Asteroid belt","Small rocks","Millions of pieces of rock between Mars and Jupiter. The largest is the dwarf planet Ceres.",[["Diameter of Ceres","about 940 km"]]],
+"Jupiter":["Jupiter","Gas giant","The largest planet in the Solar System.",[["Diameter","139,820 km"],["Year","11.9 Earth years"],["Moons","more than 90"]],"The Great Red Spot is a storm wider than Earth."],
+"Saturn":["Saturn","Gas giant","Known for its rings of ice and rock.",[["Diameter","116,460 km"],["Year","29.5 Earth years"],["Moons","more than 270"]],"Saturn is less dense than water."],
+"Uranus":["Uranus","Ice giant","It lies almost tipped over on its side, so the poles get decades of light and darkness.",[["Diameter","50,724 km"],["Year","84 Earth years"]]],
+"Neptun":["Neptune","Ice giant","The outermost planet, with some of the strongest winds in the Solar System.",[["Diameter","49,244 km"],["Year","165 Earth years"]]],
+"Pluto":["Pluto","Dwarf planet","Counted as a planet until 2006. The New Horizons probe flew past in 2015.",[["Diameter","about 2,377 km"],["Year","248 Earth years"]]]
+};
+try{if(localStorage.getItem("rummet-lang")==="en")state.language="en"}catch(e){}
+const tr=(da,en)=>state.language==="en"?en:da;
+const nm=o=>o.catalog?o.n:state.language==="en"?EN[o.n][0]:o.n;
+const kd=o=>o.catalog?tr("Stjerne","Star"):state.language==="en"?EN[o.n][1]:o.k;
+const tx=o=>o.catalog?tr("En stjerne fra HYG-stjernekataloget.","A star from the HYG stellar catalogue."):state.language==="en"?EN[o.n][2]:o.text;
+const fc=o=>o.catalog?[[tr("Katalognummer","Catalogue ID"),o.id],[tr("Lysstyrke (magnitude)","Apparent magnitude"),state.numberFormat.format(o.mag)],...(o.spect?[[tr("Spektraltype","Spectral type"),o.spect]]:[]),...(o.con?[[tr("Stjernebillede (forkortelse)","Constellation (abbreviation)"),o.con]]:[])]:state.language==="en"?EN[o.n][3]:o.facts;
+const funFact=o=>o.catalog?"":state.language==="en"?(EN[o.n][4]||""):(o.funFact||"");
+const CATEN={live:["Moon and planets","Moon and planets"],star:["Stars","Stars"],neb:["Nebulae","Nebulae"],gal:["Galaxies","Galaxies"],clu:["Star clusters","Star clusters"],hole:["Black holes and extreme objects","Black holes and extreme objects"],exo:["Stars with planets","Stars with planets"]};
+const LINEEN={"Karlsvognen":"Big Dipper","Svanen":"Cygnus","Sydkorset":"Southern Cross","Løven":"Leo"};
+const loc=()=>tr("da-DK","en-GB");

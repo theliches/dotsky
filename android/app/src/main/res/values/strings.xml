@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">DotSky</string>
+    <string name="title_activity_main">DotSky</string>
+    <string name="package_name">dk.dotsky.app</string>
+    <string name="custom_url_scheme">dk.dotsky.app</string>
+</resources>

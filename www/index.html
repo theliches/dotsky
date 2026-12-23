@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03050c">
+<meta name="description" content="Live stjernehimmel over Danmark og et interaktivt solsystem.">
+<title>DotSky</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="sky" tabindex="0" aria-label="Interaktivt rum. Træk for at dreje, scroll for at zoome, klik på et objekt."></canvas>
+<header>
+  <h1 id="title">DotSky</h1>
+  <div id="live"><span id="clock"></span></div>
+  <button id="appMenuButton" aria-expanded="false" aria-controls="appMenu" aria-label="Åbn menu">⋮</button>
+</header>
+<section id="solarControls" hidden aria-label="Solsystemet">
+  <div class="solarSummary">
+    <div><span id="solarDate"></span><span id="solarScale">Illustration · ikke i målestok</span></div>
+    <button id="speed">1 dag/sek.</button>
+  </div>
+  <nav id="solarKey" aria-label="Vælg et objekt i solsystemet"></nav>
+</section>
+<nav id="appMenu" hidden aria-label="Appmenu">
+  <div id="appMenuHeader"><span id="appMenuTitle">Menu</span><button id="appMenuClose" aria-label="Luk">✕</button></div>
+  <button id="menuAppSettings">Appindstillinger</button>
+  <button id="menuHelp">Hjælp</button>
+  <button id="menuAbout">Om DotSky</button>
+  <a id="menuPrivacy" href="privacy.html">Privatliv</a>
+  <button id="menuShare">Del DotSky</button>
+  <button id="menuFeedback">Feedback</button>
+</nav>
+<section id="aboutPanel" hidden role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="aboutCard">
+    <button id="aboutClose" aria-label="Luk">✕</button>
+    <h2 id="aboutTitle">Om DotSky</h2>
+    <p id="aboutText">En interaktiv stjernehimmel over Danmark med planeter, stjerner og andre himmelobjekter.</p>
+    <p id="catalogCredit"><span id="catalogCreditStart">Stjernedata:</span> <a href="https://github.com/astronexus/HYG-Database">HYG Database v4.1</a>, David Nash / Astronexus. <span id="catalogCreditChanges">Udvalg og omregning: DotSky.</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </div>
+</section>
+<section id="appSettingsPanel" class="appDialog" hidden role="dialog" aria-modal="true" aria-labelledby="appSettingsTitle">
+  <div class="aboutCard">
+    <button id="appSettingsClose" aria-label="Luk">✕</button>
+    <h2 id="appSettingsTitle">Appindstillinger</h2>
+    <label for="lang"><span id="langText">Sprog</span>
+      <select id="lang" aria-label="Sprog / Language"><option value="da">Dansk</option><option value="en">English</option></select>
+    </label>
+    <label for="city"><span id="cityText">By</span>
+      <select id="city" aria-label="Sted i Danmark"></select>
+    </label>
+  </div>
+</section>
+<section id="helpPanel" class="appDialog" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="aboutCard">
+    <button id="helpClose" aria-label="Luk">✕</button>
+    <h2 id="helpTitle">Hjælp</h2>
+    <p id="helpText">Træk i himlen for at dreje den, og knib eller brug zoomknapperne for at zoome. Vælg et himmelobjekt for at læse om det. Brug kategorierne til at filtrere, og Kompas til at finde et objekt på himlen.</p>
+  </div>
+</section>
+<section id="feedbackPanel" class="appDialog" hidden role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+  <div class="aboutCard">
+    <button id="feedbackClose" aria-label="Luk">✕</button>
+    <h2 id="feedbackTitle">Feedback</h2>
+    <p id="feedbackIntro">Skriv din feedback, og vælg derefter en app eller modtager i delingsmenuen.</p>
+    <label for="feedbackMessage"><span id="feedbackMessageLabel">Din besked</span>
+      <textarea id="feedbackMessage" rows="5"></textarea>
+    </label>
+    <button id="feedbackSend">Del feedback</button>
+    <p id="feedbackStatus" role="status" aria-live="polite"></p>
+  </div>
+</section>
+<section id="searchPanel" hidden aria-label="Søg">
+  <div class="panelHeader"><h2 id="searchTitle">Søg</h2><button id="searchClose" aria-label="Luk">✕</button></div>
+  <input id="search" type="search" placeholder="Søg, fx Orion" aria-label="Søg efter objekt" autocomplete="off">
+</section>
+<section id="settingsPanel" hidden aria-labelledby="settingsTitle">
+  <div class="panelHeader"><h2 id="settingsTitle">Kortindstillinger</h2><button id="settingsClose" aria-label="Luk">✕</button></div>
+  <div id="timeControls" class="timeControls" aria-label="Tid">
+    <button id="tback" aria-label="En time tilbage">−1 t</button>
+    <button id="tfwd" aria-label="En time frem">+1 t</button>
+    <button id="now">Nu</button>
+  </div>
+  <button id="day" aria-pressed="true">Dagslys</button>
+</section>
+<section id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcomeCard">
+    <button id="welcomeClose" aria-label="Luk">✕</button>
+    <h2 id="welcomeTitle">Velkommen til DotSky</h2>
+    <p id="welcomeIntro">Vælg sprog og by, så viser DotSky himlen over dig.</p>
+    <label for="welcomeLang"><span id="welcomeLangLabel">Sprog</span>
+      <select id="welcomeLang"><option value="da">Dansk</option><option value="en">English</option></select>
+    </label>
+    <label for="welcomeCity"><span id="welcomeCityLabel">By</span>
+      <select id="welcomeCity"></select>
+    </label>
+    <p id="welcomeCompass"></p>
+    <button id="welcomeStart">Start</button>
+  </div>
+</section>
+<div id="results" hidden role="region" aria-label="Søgeresultater">
+  <div id="resultsHeader"><span id="resultsTitle">Søgeresultater</span><button id="resultsClose" aria-label="Luk">✕</button></div>
+  <div id="resultItems"></div>
+</div>
+<div id="hint"></div>
+<section id="tonightPanel" hidden aria-labelledby="tonightTitle">
+  <div class="tonightHeader">
+    <div><h2 id="tonightTitle">I aften</h2><p id="tonightIntro"></p></div>
+    <button id="tonightClose" aria-label="Luk">✕</button>
+  </div>
+  <div id="tonightList"></div>
+</section>
+<div id="guide" hidden><p id="guideText" aria-live="polite"></p><button id="stop" aria-label="Stop">✕</button></div>
+<div id="filterDrawer">
+  <button id="filterToggle" aria-expanded="true">
+    <span id="filterToggleText">Kategorier</span><span aria-hidden="true">⌃</span>
+  </button>
+  <div id="tools">
+    <button id="lines" aria-pressed="true">Stjernebilleder</button>
+    <button id="compass" aria-pressed="false">Kompas</button>
+    <button id="tonightBtn">I aften</button>
+    <button id="random">Overrask mig</button>
+    <button id="zin" aria-label="Zoom ind">Zoom ind</button>
+    <button id="zout" aria-label="Zoom ud">Zoom ud</button>
+  </div>
+  <nav id="filters" aria-label="Vis eller skjul kategorier"></nav>
+  <div id="starLegend"><span class="starLegendColors" aria-hidden="true"><i></i><i></i><i></i></span><span id="starLegendText">Større prik = klarere stjerne · Farve ≈ stjernens farve</span></div>
+</div>
+<nav id="tabs" aria-label="Hovednavigation">
+  <button id="tabSky" aria-pressed="true">Himlen</button>
+  <button id="tabSol" aria-pressed="false">Solsystemet</button>
+  <button id="tabSearch" aria-pressed="false">Søg</button>
+  <button id="tabSettings" aria-pressed="false">Kortindstillinger</button>
+</nav>
+<aside id="info" hidden aria-live="polite">
+  <button id="sheetHandle" aria-expanded="false"><span class="sheetGrip" aria-hidden="true"></span></button>
+  <button id="close" aria-label="Luk">✕</button>
+  <div id="infoContent">
+    <figure><canvas id="portrait" width="640" height="400"></canvas><figcaption id="caption">Tegnet illustration, ikke et foto</figcaption></figure>
+    <h2 id="iName"></h2><p class="kind" id="iKind"></p>
+    <p id="iText"></p>
+    <h3 id="hereTitle"></h3>
+    <div id="finder"><canvas id="dial" width="240" height="240"></canvas><div><p id="how"></p><button id="go"></button></div></div><dl id="here"></dl>
+    <dl id="iFacts"></dl>
+    <section id="funFact" hidden aria-labelledby="funFactTitle"><h3 id="funFactTitle">Vidste du?</h3><p id="funFactText"></p></section>
+    <div class="row"><button id="prev">← Forrige</button><button id="next">Næste →</button></div>
+  </div>
+</aside>
+<script src="vendor/astronomy.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/state.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/astro.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/views.js"></script>
+<script src="js/compass.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<script src="js/platform.js"></script>
+</body>
+</html>
